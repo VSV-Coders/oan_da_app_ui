@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useAuthStore } from "@/store/useAuthStore";
 import { authRequest } from "./session";
 import { IAM_SESSION, ROLE_UNKNOWN_MESSAGE, beginKeycloakLogin, completeKeycloakLogin, requireRole, roleFromNames, tokenClaims } from "./keycloak";
@@ -29,6 +29,9 @@ beforeEach(() => {
   vi.stubGlobal("fetch", fetchMock);
   useAuthStore.setState({ user: null, isAuthenticated: false, tokens: null, profile: null, role: "Supervisor", sessionExpired: false });
 });
+
+// Puts back fetch and any window a test stubbed, so no stub leaks into the next test.
+afterEach(() => vi.unstubAllGlobals());
 
 const headersOf = (call: number) => (fetchMock.mock.calls[call][1]?.headers ?? {}) as Record<string, string>;
 

@@ -63,7 +63,7 @@ const decodeSegment = (segment: string): Record<string, unknown> | null => {
 /** The claims of a JWT access token (not verified: the API verifies it on every call). */
 export const tokenClaims = (token: string) => decodeSegment(token.split(".")[1] ?? "");
 
-// Roles the Keycloak client of the portal grants, e.g. "DA_Development_Agent" under resource_access["da-client"].
+// Role names as the sign-in answer (sso/login) and IAM's /auth/me list them, e.g. "Development Agent" or "DA_Supervisor".
 const ROLE_PATTERNS: [Role, RegExp][] = [
   ["Admin", /admin/i],
   ["Executive", /executive/i],
